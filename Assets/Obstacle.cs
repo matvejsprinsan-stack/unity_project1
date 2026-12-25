@@ -9,8 +9,14 @@ public class Obstacle : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
+   private void OnCollisionEnter2D(Collision2D collision)
+{
+   if (collision.gameObject.CompareTag("Player"))
+{
+ Time.timeScale = 0f;
+ gameOverText.SetActive(true);
+ 
+}
+}
+  public GameObject gameOverText;
 }
